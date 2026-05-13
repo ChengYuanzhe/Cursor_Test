@@ -3,51 +3,102 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cursor_Test</title>
+    <title>Cursor Test</title>
     <style>
       :root {
         color-scheme: light dark;
-        --bg: #0f1419;
-        --fg: #e6edf3;
-        --accent: #58a6ff;
+        --bg: #0f172a;
+        --card: #1e293b;
+        --accent: #38bdf8;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f8fafc;
+          --card: #ffffff;
+          --accent: #0284c7;
+          --text: #0f172a;
+          --muted: #64748b;
+        }
+      }
+      * {
+        box-sizing: border-box;
       }
       body {
         margin: 0;
         min-height: 100vh;
-        font-family: system-ui, Segoe UI, Roboto, sans-serif;
-        background: radial-gradient(1200px 600px at 20% 0%, #1a2332, var(--bg));
-        color: var(--fg);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: radial-gradient(1200px 600px at 20% -10%, rgba(56, 189, 248, 0.25), transparent),
+          radial-gradient(900px 500px at 100% 0%, rgba(99, 102, 241, 0.2), transparent), var(--bg);
+        color: var(--text);
         display: grid;
         place-items: center;
         padding: 2rem;
       }
       main {
-        max-width: 40rem;
-        line-height: 1.6;
+        width: min(640px, 100%);
+        background: var(--card);
+        border: 1px solid color-mix(in oklab, var(--text) 12%, transparent);
+        border-radius: 16px;
+        padding: 2rem 2rem 1.75rem;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
       }
       h1 {
-        font-weight: 650;
+        margin: 0 0 0.5rem;
+        font-size: clamp(1.5rem, 2.6vw, 2rem);
         letter-spacing: -0.02em;
       }
-      a {
-        color: var(--accent);
+      p {
+        margin: 0.75rem 0 0;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      .row {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-top: 1.25rem;
+      }
+      a.button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.65rem 1rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        color: #0b1220;
+        background: linear-gradient(135deg, var(--accent), #6366f1);
+      }
+      a.button.secondary {
+        color: var(--text);
+        background: transparent;
+        border: 1px solid color-mix(in oklab, var(--text) 18%, transparent);
+      }
+      footer {
+        margin-top: 1.25rem;
+        font-size: 0.85rem;
+        color: var(--muted);
       }
       code {
-        background: #161b22;
-        padding: 0.15rem 0.4rem;
-        border-radius: 6px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
         font-size: 0.95em;
       }
     </style>
   </head>
   <body>
     <main>
-      <h1>电力市场多智能体实验</h1>
+      <h1>你好，GitHub Pages 也可以从这里开始</h1>
       <p>
-        本仓库包含 <code>power_mas</code> 仿真与实验脚本。在本地运行：
-        <code>python scripts/run_experiment.py --config configs/default.yaml</code>
+        这是一个随手写的静态页，用来验证仓库更新与部署流程。需要更酷一点？把本文件放到
+        <code>docs/</code> 或开启 GitHub Pages 即可。
       </p>
-      <p><a href="https://github.com/ChengYuanzhe/Cursor_Test">在 GitHub 上打开仓库</a></p>
+      <div class="row">
+        <a class="button" href="https://github.com/ChengYuanzhe/Cursor_Test">打开仓库</a>
+        <a class="button secondary" href="https://github.com/ChengYuanzhe/Cursor_Test/blob/main/README.md">查看 README</a>
+      </div>
+      <footer>生成时间占位：把这里换成你的构建时间戳也行。</footer>
     </main>
   </body>
 </html>
