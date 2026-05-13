@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cursor_Test</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #0f1419;
+        --fg: #e6edf3;
+        --accent: #58a6ff;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, Segoe UI, Roboto, sans-serif;
+        background: radial-gradient(1200px 600px at 20% 0%, #1a2332, var(--bg));
+        color: var(--fg);
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+      }
+      main {
+        max-width: 40rem;
+        line-height: 1.6;
+      }
+      h1 {
+        font-weight: 650;
+        letter-spacing: -0.02em;
+      }
+      a {
+        color: var(--accent);
+      }
+      code {
+        background: #161b22;
+        padding: 0.15rem 0.4rem;
+        border-radius: 6px;
+        font-size: 0.95em;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>电力市场多智能体实验</h1>
+      <p>
+        本仓库包含 <code>power_mas</code> 仿真与实验脚本。在本地运行：
+        <code>python scripts/run_experiment.py --config configs/default.yaml</code>
+      </p>
+      <p><a href="https://github.com/ChengYuanzhe/Cursor_Test">在 GitHub 上打开仓库</a></p>
+    </main>
+  </body>
+</html>
