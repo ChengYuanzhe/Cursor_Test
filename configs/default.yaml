@@ -1,0 +1,24 @@
+# Default experiment configuration (paper-oriented reproducibility)
+
+seed: 42
+episodes: 5
+horizon: 24
+
+market:
+  num_gencos: 4
+  num_loads: 2
+  demand_mw: 800.0
+  price_cap: 500.0
+  price_floor: 0.0
+
+agents:
+  genco:
+    markup: 1.12
+    noise_std: 5.0
+  load:
+    elasticity: 0.02
+    voll: 5000.0
+
+logging:
+  out_dir: runs
+  save_jsonl: true
